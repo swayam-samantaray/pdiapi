@@ -1,0 +1,157 @@
+<div class="container mt-4">
+
+  <!-- MODE SELECTION -->
+  <div class="btn-group mb-4" role="group">
+    <input type="radio" class="btn-check" name="mode" id="add"
+           checked (change)="switchMode('ADD')">
+    <label class="btn btn-outline-success" for="add">Add</label>
+
+    <input type="radio" class="btn-check" name="mode" id="update"
+           (change)="switchMode('UPDATE')">
+    <label class="btn btn-outline-warning" for="update">Update</label>
+
+    <input type="radio" class="btn-check" name="mode" id="inactive"
+           (change)="switchMode('INACTIVE')">
+    <label class="btn btn-outline-danger" for="inactive">Inactivate</label>
+  </div>
+
+  <!-- USER DROPDOWN (UPDATE / INACTIVE) -->
+  <div class="mb-3" *ngIf="mode !== 'ADD'">
+    <label>Select User</label>
+    <ng-select
+      [items]="users"
+      bindLabel="name"
+      bindValue="id"
+      placeholder="Search user"
+      (change)="onUserSelected($event)">
+    </ng-select>
+  </div>
+
+  <!-- INACTIVE MODE -->
+  <div *ngIf="mode === 'INACTIVE' && selectedUserId">
+    <button class="btn btn-danger" (click)="inactivateUser()">
+      Inactivate User
+    </button>
+  </div>
+
+  <!-- ADD / UPDATE FORM -->
+  <div class="row" *ngIf="mode !== 'INACTIVE' && (mode === 'ADD' || selectedUserId)">
+
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header fw-bold">
+          User Details
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="userForm">
+
+            <div class="row mb-3">
+              <div class="col">
+                <label>Employee Code</label>
+                <input class="form-control" formControlName="employeeCode">
+              </div>
+              <div class="col">
+                <label>Full Name *</label>
+                <input class="form-control" formControlName="fullName">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col">
+                <label>Email</label>
+                <input class="form-control" formControlName="email">
+              </div>
+              <div class="col">
+                <label>Mobile *</label>
+                <input class="form-control" formControlName="mobile">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col">
+                <label>Login ID *</label>
+                <input class="form-control" formControlName="loginId">
+              </div>
+              <div class="col">
+                <label>Password *</label>
+                <input type="password" class="form-control" formControlName="password">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col">
+                <label>Role Name *</label>
+                <input class="form-control" formControlName="roleName">
+              </div>
+              <div class="col">
+                <label>Select Role *</label>
+                <select class="form-select" formControlName="role">
+                  <option value="">Select</option>
+                  <option value="ADMIN">ADMIN</option>
+                  <option value="USER">USER</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- GSS / PSS -->
+            <div class="mb-3">
+              <label>GSS / PSS</label>
+              <ng-select
+                [items]="gssPssList"
+                bindLabel="name"
+                bindValue="id"
+                groupBy="type"
+                [multiple]="true"
+                [searchable]="true"
+                [virtualScroll]="true"
+                [closeOnSelect]="false"
+                formControlName="gssPss">
+
+                <ng-template ng-header-tmp>
+                  <div class="px-2 py-1 border-bottom">
+                    <input type="checkbox"
+                           class="form-check-input me-2"
+                           [checked]="isAllSelected()"
+                           (change)="toggleSelectAll($event)">
+                    Select All
+                  </div>
+                </ng-template>
+
+                <ng-template ng-multi-label-tmp let-items="items">
+                  <span *ngIf="items.length > 5">
+                    {{ items.length }} GSS/PSS selected
+                  </span>
+                  <span *ngIf="items.length <= 5">
+                    <span *ngFor="let item of items; let last = last">
+                      {{ item.name }}<span *ngIf="!last">, </span>
+                    </span>
+                  </span>
+                </ng-template>
+
+              </ng-select>
+            </div>
+
+            <button class="btn btn-primary" type="button" (click)="submit()">
+              Submit
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESS VIEW -->
+    <div class="col-md-4" *ngIf="mode === 'UPDATE' && selectedUserId">
+      <div class="card">
+        <div class="card-header fw-bold">User Access</div>
+        <div class="card-body" style="max-height:300px;overflow:auto;">
+          <div *ngFor="let acc of userAccessView">
+            ✔ {{ acc.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

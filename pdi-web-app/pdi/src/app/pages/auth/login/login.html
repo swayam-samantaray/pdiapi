@@ -1,0 +1,52 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+
+      <div class="card shadow">
+        <div class="card-header text-center fw-bold">
+          PDI Login
+        </div>
+
+        <div class="card-body">
+          <form>
+
+            <!-- Discom Dropdown -->
+            <div class="mb-3">
+              <label class="form-label">Discom</label>
+              <select class="form-select">
+                <option value="">Select Discom</option>
+                <option value="TPCODL">TPCODL</option>
+                <option value="TPNODL">TPNODL</option>
+              </select>
+            </div>
+
+            <!-- Login ID -->
+            <div class="mb-3">
+              <label class="form-label">Login ID</label>
+              <input type="text" class="form-control" />
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" />
+            </div>
+
+            <!-- Captcha -->
+            <div class="mb-3 d-flex align-items-center">
+              <span class="me-3 fw-bold">A7K9</span>
+              <input type="text" class="form-control" placeholder="Enter Captcha" />
+            </div>
+
+            <!-- Login Button -->
+            <button class="btn btn-primary w-100" (click)="onLogin()">
+              Login
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
